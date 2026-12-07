@@ -31,7 +31,7 @@ import {
 function ProfileIcon({ label }: { label: string }) {
   if (label === 'GitHub') return <GitHubIcon />
   if (label === 'LinkedIn') return <LinkedInIcon />
-  return <span className="text-icon" aria-hidden="true">{label === 'Codeforces' ? 'CF' : 'K'}</span>
+  return <span className="text-icon" aria-hidden="true">{label === 'Codeforces' ? 'CF' : label === 'Hugging Face' ? 'HF' : 'K'}</span>
 }
 
 const fieldIcons: Record<Field['icon'], typeof FlaskConical> = {

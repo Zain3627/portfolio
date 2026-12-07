@@ -69,7 +69,7 @@ export const profile = {
   fullName: 'Zain Tamer Zain El-Abdin Awad',
   headline: 'AI researcher and engineer, focused on NLP',
   statement: 'I take language models from paper to production, and check every claim on the way.',
-  affiliation: 'B.Sc. Computer Engineering, AASTMT · graduating Feb 2027',
+  affiliation: 'B.Sc. Computer Engineering, AASTMT · graduating Jan 2027',
   location: 'Alexandria, Egypt',
   email: 'zaintamer10@gmail.com',
   phone: '+20 109 433 2424',
@@ -81,6 +81,7 @@ export const onlineProfiles = [
   { label: 'LinkedIn', handle: 'zaintamer', href: 'https://linkedin.com/in/zaintamer' },
   { label: 'Codeforces', handle: 'Zain3627', href: 'https://codeforces.com/profile/Zain3627' },
   { label: 'Kaggle', handle: 'zaintamer', href: 'https://www.kaggle.com/zaintamer' },
+  { label: 'Hugging Face', handle: 'Zain3627', href: 'https://huggingface.co/Zain3627' },
 ] as const
 
 export const keyFacts = [
@@ -194,7 +195,7 @@ export const education: Education[] = [
   {
     institution: 'Arab Academy for Science, Technology & Maritime Transport (AASTMT)',
     degree: 'B.Sc. in Computer Engineering',
-    period: 'Sep 2022 – Feb 2027 (expected)',
+    period: 'Sep 2022 – Jan 2027 (expected)',
     logo: aastmtLogo,
     highlights: [
       'CGPA 3.98 / 4.00, ranked 2nd in my class.',
@@ -1045,7 +1046,7 @@ export const honors: Honor[] = [
   {
     category: 'cert',
     date: 'Oct 2025',
-    result: 'IBM · Coursera',
+    result: 'MBRF × UNDP · Coursera',
     title: 'Artificial Intelligence Engineer I',
     detail: 'Machine learning, neural networks, and natural language processing.',
     files: [{ label: 'Badge', href: new URL('../media/certificates/ai-engineer-1-badge.png', import.meta.url).href }],
