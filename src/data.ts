@@ -318,10 +318,10 @@ export const researchNotes = {
   ],
   framework: ['Problem', 'Challenges', 'Method', 'Contributions', 'Results', 'Strengths', 'Limitations', 'Personal notes', 'Reproducibility'],
   openQuestion: {
-    label: 'A question from my Arabic dialect steering review',
-    text: 'Do steering vectors transfer between neighbouring Arabic dialects, and can directions be built for low-resource dialects without large parallel corpora?',
+    label: 'A question from my Mixture-of-Experts review',
+    text: 'Are Mixture-of-Experts experts real specialists, or just learned partitions of the computation?',
     source: 'Read the review',
-    href: `${notesBlob}/papers/LLM/Arabic%20Dialect%20Steering/Arabic%20Dialect%20Steering.md`,
+    href: `${notesBlob}/papers/LLM/MoE/MoE.md`,
   },
   links: [{ label: 'Repository', href: notesRepo }],
 }
