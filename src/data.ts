@@ -79,7 +79,7 @@ export type FileLink = { label: string; href: string }
 
 export const profile = {
   name: 'Zain Tamer',
-  fullName: 'Zain Tamer Zain El-Abdin Awad',
+  fullName: 'Zain Tamer Zain ElAbdin Awad',
   headline: 'AI researcher and engineer, focused on NLP',
   statement: 'I take language models from paper to production, and check every claim on the way.',
   affiliation: 'B.Sc. Computer Engineering, AASTMT · graduating Jan 2027',
