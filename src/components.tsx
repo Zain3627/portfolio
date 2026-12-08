@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { ExternalLink, FileText, Menu, Moon, Sun, X } from 'lucide-react'
 import type { FileLink, Media } from './data'
-import { onlineProfiles, profile } from './data'
+import { cvs, onlineProfiles, profile } from './data'
 
 // ─── Brand icons (lucide no longer ships them) ───────────────────────────────
 
@@ -114,6 +114,9 @@ export function Layout({ children }: { children: ReactNode }) {
           <p>© {new Date().getFullYear()} {profile.name} · {profile.location}</p>
           <p className="footer-links">
             <a href={`mailto:${profile.email}`}>Email</a>
+            {cvs.map((cv) => (
+              <a key={cv.label} href={cv.href} target="_blank" rel="noreferrer">{cv.label}</a>
+            ))}
             {onlineProfiles.map((p) => (
               <a key={p.label} href={p.href} target="_blank" rel="noreferrer">{p.label}</a>
             ))}

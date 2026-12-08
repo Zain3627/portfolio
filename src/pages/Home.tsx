@@ -4,6 +4,7 @@ import {
   BrainCircuit,
   CodeXml,
   Download,
+  FileText,
   FlaskConical,
   GraduationCap,
   Mail,
@@ -17,6 +18,7 @@ import { IvrDiagram } from '../charts'
 import type { Field } from '../data'
 import {
   augmentationStudy,
+  cvs,
   education,
   fields,
   interests,
@@ -95,6 +97,13 @@ export default function HomePage() {
             <Link className="button button--primary" to="/research">Explore my research <ArrowRight size={16} aria-hidden="true" /></Link>
             <Link className="button" to="/projects">View projects</Link>
             <a className="button" href={`mailto:${profile.email}`}><Mail size={16} aria-hidden="true" /> Email me</a>
+          </div>
+          <div className="cv-links" aria-label="CV downloads">
+            {cvs.map((cv) => (
+              <a key={cv.label} className="pill-link" href={cv.href} target="_blank" rel="noreferrer" title={cv.description}>
+                <FileText size={13} aria-hidden="true" /> {cv.label}
+              </a>
+            ))}
           </div>
           <ul className="hero-links">
             {onlineProfiles.map((p) => (
@@ -252,6 +261,13 @@ export default function HomePage() {
             <li><Phone size={16} aria-hidden="true" /><a href={profile.phoneHref}>{profile.phone}</a></li>
             <li><MapPin size={16} aria-hidden="true" />{profile.location}</li>
           </ul>
+          <div className="cv-links">
+            {cvs.map((cv) => (
+              <a key={cv.label} className="pill-link" href={cv.href} download={cv.file} title={cv.description}>
+                <Download size={13} aria-hidden="true" /> {cv.label}
+              </a>
+            ))}
+          </div>
         </div>
       </Section>
     </Layout>

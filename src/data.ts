@@ -54,7 +54,20 @@ import posterSteel from '../media/capstones/poster_19202.jpg'
 import posterHydro from '../media/capstones/poster_19323.jpg'
 export { default as profilePhoto } from '../media/profile.jpg'
 
-export const cvUrl = new URL('../media/full_CV.pdf', import.meta.url).href
+export const cvs = [
+  {
+    label: 'Research CV',
+    description: 'Research interests, papers reviewed, and academic work',
+    href: new URL('../media/cvs/research_zain_tamer.pdf', import.meta.url).href,
+    file: 'Zain-Tamer-Research-CV.pdf',
+  },
+  {
+    label: 'Technical CV',
+    description: 'Machine learning engineering experience, projects, and skills',
+    href: new URL('../media/cvs/Zain_Tamer_CV.pdf', import.meta.url).href,
+    file: 'Zain-Tamer-Technical-CV.pdf',
+  },
+]
 export const transcriptUrl = new URL('../media/transcript.pdf', import.meta.url).href
 
 // ─── Shared types ────────────────────────────────────────────────────────────
@@ -87,7 +100,7 @@ export const onlineProfiles = [
 export const keyFacts = [
   { value: '3.98', label: 'CGPA out of 4.00' },
   { value: '2nd', label: 'in my Computer Engineering class' },
-  { value: '5', label: 'foundational AI papers reviewed in depth, in an ongoing open-source project', to: '/research' },
+  { value: '7', label: 'AI papers reviewed in depth, in an ongoing open-source project', to: '/research' },
   { value: 'Specialist', label: 'on Codeforces, max rating 1448', to: '/honors' },
 ]
 
@@ -96,30 +109,33 @@ export type Interest = { title: string; text: string; evidence: { label: string;
 // A fixed set of research interests, each tied to work that already exists.
 export const interests: Interest[] = [
   {
-    title: 'How language models work',
-    text: 'The architectures and training objectives behind modern language models: attention, pre-training, and sparse Mixture-of-Experts.',
-    evidence: [{ label: 'Research Notes', to: '/research' }],
-  },
-  {
-    title: 'Applied NLP',
-    text: 'Language understanding tasks such as intent classification and question answering, built and measured end to end.',
+    title: 'How AI models represent what they learn',
+    text: 'What neural networks encode inside, and where: neurons, directions, and embeddings. In language models, my current focus is how Arabic LLMs separate dialects from Modern Standard Arabic, and whether those representations can steer generation.',
     evidence: [
-      { label: 'Intent classifier', to: '/projects/ai-aided-ivr-routing-companion' },
-      { label: 'RAG chatbot', to: '/projects/rag-knowledge-base-chatbot' },
+      { label: 'Arabic dialect steering review', to: '/research' },
+      { label: 'VICReg review', to: '/research' },
     ],
   },
   {
-    title: 'Efficient models',
-    text: 'Getting the same quality from fewer parameters and less compute: small transformers, quantization, and conditional computation.',
+    title: 'Arabic and its dialects',
+    text: 'Arabic models default to Modern Standard Arabic, while people write in their dialects. As a native Egyptian Arabic speaker, I want models that understand and generate the Arabic people actually use.',
+    evidence: [{ label: 'Arabic dialect steering review', to: '/research' }],
+  },
+  {
+    title: 'Honest evaluation',
+    text: 'Controlled comparisons, a test set touched once, and per-class metrics: measuring what a model really learned, and whether the data or the model sets the limit.',
+    evidence: [
+      { label: 'Caltech-101 study', to: '/research' },
+      { label: 'Intent classifier', to: '/projects/ai-aided-ivr-routing-companion' },
+    ],
+  },
+  {
+    title: 'Efficient, deployable NLP',
+    text: 'Small, fast language models that keep their quality: compact transformers, INT8 quantization, and retrieval that can be debugged.',
     evidence: [
       { label: 'ELECTRA-Small + INT8', to: '/projects/ai-aided-ivr-routing-companion' },
-      { label: 'MoE review', to: '/research' },
+      { label: 'RAG chatbot', to: '/projects/rag-knowledge-base-chatbot' },
     ],
-  },
-  {
-    title: 'Data versus model',
-    text: 'Which one limits learning? Controlled experiments on data, augmentation, and architecture, evaluated honestly.',
-    evidence: [{ label: 'Caltech-101 study', to: '/research' }],
   },
 ]
 
@@ -130,7 +146,7 @@ export const fields: Field[] = [
     title: 'Research',
     icon: 'research',
     text: 'Critical paper reviews and controlled experiments, written up as reports.',
-    highlight: '5 paper reviews · 2 written studies',
+    highlight: '7 paper reviews · 2 written studies',
     work: [
       { label: 'Research Notes', to: '/research' },
       { label: 'Augmentation study', to: '/research' },
@@ -289,7 +305,7 @@ export const researchNotes = {
     'Wrote every review in my own words, using one consistent structure so papers can be compared.',
     'Read results critically: checked which claims the experiments actually support, and which need further ablations.',
     'Added diagrams and figures that explain each architecture step by step.',
-    'Chose papers that trace how language models developed; reproducing selected experiments is the next stage.',
+    'Chose papers that trace how language models developed, then extended the series to how Arabic LLMs represent dialects; reproducing selected experiments is the next stage.',
   ],
   reviewed: [
     { year: 2013, short: 'Word2Vec', area: 'NLP', title: 'Distributed Representations of Words and Phrases and their Compositionality', idea: 'Efficient word and phrase embeddings with negative sampling.', href: `${notesBlob}/papers/NLP/Word2Vec/Word2Vec.md` },
@@ -297,13 +313,15 @@ export const researchNotes = {
     { year: 2017, short: 'Mixture-of-Experts', area: 'Language models', title: 'Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer', idea: 'Scaling capacity through sparse conditional computation.', href: `${notesBlob}/papers/LLM/MoE/MoE.md` },
     { year: 2018, short: 'BERT', area: 'Language models', title: 'BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding', idea: 'Deep bidirectional pre-training with masked language modelling.', href: `${notesBlob}/papers/LLM/BERT/BERT.md` },
     { year: 2020, short: 'Conformer', area: 'Speech', title: 'Conformer: Convolution-augmented Transformer for Speech Recognition', idea: 'Attention for global context, convolution for local patterns.', href: `${notesBlob}/papers/Speach%20Recognition/Conformer/Conformer.md` },
+    { year: 2021, short: 'VICReg', area: 'Representation learning', title: 'VICReg: Variance-Invariance-Covariance Regularization for Self-Supervised Learning', idea: 'Preventing embedding collapse with explicit variance and covariance terms.', href: `${notesBlob}/papers/Computer%20Vision/VICReg/VICReg.md` },
+    { year: 2026, short: 'Arabic dialect steering', area: 'Interpretability', title: 'Can Dialects Be Steered Like Languages? Sparse Neurons and Distributed Directions in Arabic LLMs', idea: 'Dialects are encoded both in sparse neurons and in distributed directions that can steer generation.', href: `${notesBlob}/papers/LLM/Arabic%20Dialect%20Steering/Arabic%20Dialect%20Steering.md` },
   ],
   framework: ['Problem', 'Challenges', 'Method', 'Contributions', 'Results', 'Strengths', 'Limitations', 'Personal notes', 'Reproducibility'],
   openQuestion: {
-    label: 'A question from my Mixture-of-Experts review',
-    text: 'Are Mixture-of-Experts experts real specialists, or just learned partitions of the computation?',
+    label: 'A question from my Arabic dialect steering review',
+    text: 'Do steering vectors transfer between neighbouring Arabic dialects, and can directions be built for low-resource dialects without large parallel corpora?',
     source: 'Read the review',
-    href: `${notesBlob}/papers/LLM/MoE/MoE.md`,
+    href: `${notesBlob}/papers/LLM/Arabic%20Dialect%20Steering/Arabic%20Dialect%20Steering.md`,
   },
   links: [{ label: 'Repository', href: notesRepo }],
 }
