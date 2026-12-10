@@ -221,8 +221,8 @@ export default function HomePage() {
                 )}
                 {entry.transcriptUrl && (
                   <p>
-                    <a className="pill-link" href={entry.transcriptUrl} download="Zain-Tamer-unofficial-transcript.pdf">
-                      <Download size={13} aria-hidden="true" /> Unofficial transcript
+                    <a className="pill-link" href={entry.transcriptUrl} download="Zain-Tamer-official-transcript.pdf">
+                      <Download size={13} aria-hidden="true" /> Official transcript
                     </a>
                   </p>
                 )}
