@@ -1063,6 +1063,14 @@ export const honors: Honor[] = [
   },
   {
     category: 'cert',
+    date: 'Dec 2026',
+    result: 'Overall 7.5 · CEFR C1',
+    title: 'IELTS Academic',
+    detail: 'Listening 9.0, Reading 8.0, Writing 6.5, Speaking 6.5. Verifiable at ielts.org/verify (TRF no. 26EG501448AWAZ002A).',
+    files: [{ label: 'Test Report Form', href: new URL('../media/certificates/IELTS_Academic_TRF.pdf', import.meta.url).href }],
+  },
+  {
+    category: 'cert',
     date: 'Oct 2025',
     result: 'MBRF × UNDP · Coursera',
     title: 'Artificial Intelligence Engineer I',
