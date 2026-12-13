@@ -1071,6 +1071,14 @@ export const honors: Honor[] = [
   },
   {
     category: 'cert',
+    date: 'Dec 2026',
+    result: 'AWS Academy',
+    title: 'AWS Academy Graduate: Cloud Foundations',
+    detail: 'Cloud concepts and economics, AWS global infrastructure, IAM and security, core compute, storage, networking, and database services, and cloud architecture.',
+    files: [],
+  },
+  {
+    category: 'cert',
     date: 'Oct 2025',
     result: 'MBRF × UNDP · Coursera',
     title: 'Artificial Intelligence Engineer I',
