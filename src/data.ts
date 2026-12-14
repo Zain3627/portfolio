@@ -1074,8 +1074,8 @@ export const honors: Honor[] = [
     date: 'Dec 2026',
     result: 'AWS Academy',
     title: 'AWS Academy Graduate: Cloud Foundations',
-    detail: 'Cloud concepts and economics, AWS global infrastructure, IAM and security, core compute, storage, networking, and database services, and cloud architecture.',
-    files: [],
+    detail: '20-hour course: cloud concepts and economics, AWS global infrastructure, IAM and security, core compute, storage, networking, and database services, and cloud architecture.',
+    files: [{ label: 'Certificate', href: new URL('../media/certificates/aws-academy-cloud-foundations.pdf', import.meta.url).href }],
   },
   {
     category: 'cert',
